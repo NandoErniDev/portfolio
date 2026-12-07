@@ -13,14 +13,15 @@ function createConstellation(canvas, makeCanvas) {
     return Math.sqrt(-2 * Math.log(Math.max(.00001, random()))) * Math.cos(tau * random());
   }
 
-  /* Both letters are drawn on a 34.2 x 30 grid, then centred on the origin.
-     The N stands upright; the E keeps the 15 degree stem of the wordmark.
-     Keep this outline in sync with the #ne symbol in the HTML. */
+  /* Both letters are drawn on a 36.1 x 30 grid, then centred on the origin.
+     One stroke weight and one upright grid carry the mark; the E's middle arm
+     stops short of the outer two, as in the wordmark. Keep this outline in
+     sync with the #ne symbol in the HTML. */
   const glyphs = [
     [[0,28],[0,2],[5.4,2],[12.1,17],[12.1,2],[17.5,2],[17.5,28],[12.1,28],[5.4,13],[5.4,28]],
-    [[19,2],[34.2,2],[34.2,7.6],[25.71,7.6],[27.27,13.4],[31.8,13.4],[31.8,18.6],
-     [28.67,18.6],[29.64,22.2],[34.2,22.2],[34.2,28],[26,28]]
-  ].map(poly => poly.map(([x, y]) => [(x - 17.1) / 15, (y - 15) / 15]));
+    [[20.9,2],[36.1,2],[36.1,7.4],[26.3,7.4],[26.3,12.3],[33.8,12.3],[33.8,17.7],
+     [26.3,17.7],[26.3,22.6],[36.1,22.6],[36.1,28],[20.9,28]]
+  ].map(poly => poly.map(([x, y]) => [(x - 18.05) / 15, (y - 15) / 15]));
 
   const cap = -0.8667, baseline = 0.8667;
   const mix = (a, b, t) => a + (b - a) * t;
