@@ -1,0 +1,22 @@
+name: Redraw the monogram
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  redraw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-audit --no-fund @napi-rs/canvas@1.2.1
+      - run: node tools/apply-monogram.mjs
+      - run: |
+          git config user.name "Nando Erni"
+          git config user.email "nando.erni@gmx.ch"
+          git add index.html styles.css constellation.js assets/monogram.svg assets/initial.webp assets/initial-mobile.webp .github tools
+          git commit -m "Redraw the E of the monogram on the upright grid"
+          git push origin HEAD:main
