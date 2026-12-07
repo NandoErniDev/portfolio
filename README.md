@@ -16,9 +16,19 @@ Source of **[nandoernidev.naerdev.ch](https://nandoernidev.naerdev.ch)** — a s
 
 ## Deploying
 
-Push to `main`. Cloudflare Pages runs `bash build.sh`, publishes `dist/` to the production deployment and serves it at `nandoernidev.naerdev.ch`.
+Push to `main`. Cloudflare Pages runs `bash build.sh`, publishes `dist/` and serves it at `nandoernidev.naerdev.ch`.
 
-The `?v=` cache-buster on `styles.css`, `site.js` and `constellation.js` is derived from the commit, so a push is enough — no manual version bump.
+The `?v=` cache-buster on `styles.css`, `site.js` and `constellation.js` is derived from the commit, so a push is enough — no manual version bump. Check it on the live page to confirm the deployment you expect is the one being served.
+
+Commits pushed through the GitHub API (rather than from a clone or the web editor) do not always fire the Cloudflare webhook. If the site does not change after such a commit, start the deployment by hand:
+
+```sh
+curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/nandoernidev/deployments" \
+  -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" \
+  -d '{"branch":"main"}'
+```
+
+The token needs only the *Pages Write* permission.
 
 Locally:
 
