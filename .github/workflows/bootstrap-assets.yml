@@ -1,0 +1,43 @@
+name: bootstrap assets
+
+# One-off: the site was published before this repository existed, so the first
+# commit pulls the deployed pages, styles, scripts and artwork into the repo.
+# Deleted once it has run.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pull the deployed files
+        run: |
+          set -euo pipefail
+          base="https://nandoernidev.naerdev.ch"
+          mkdir -p assets/covers
+          for f in index.html privacy.html 404.html styles.css site.js constellation.js; do
+            curl -fsSL "$base/$f" -o "$f"
+          done
+          for f in monogram.svg initial.webp initial-mobile.webp instrument-sans.woff2; do
+            curl -fsSL "$base/assets/$f" -o "assets/$f"
+          done
+          for f in folders crosscut neon-swarm velocity echo schema request devkit decode; do
+            curl -fsSL "$base/assets/covers/$f.jpg" -o "assets/covers/$f.jpg"
+          done
+
+      - name: Commit the import
+        run: |
+          set -euo pipefail
+          git config user.name "site bootstrap"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to import"; exit 0; fi
+          git commit -m "Import the deployed pages, styles, scripts and artwork"
+          git push
